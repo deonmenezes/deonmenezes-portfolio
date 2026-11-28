@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deal Hunter: the Claude skill that finds the cheapest real price · Deon Menezes</title>
+  <meta name="description" content="The free Claude Code skill from the Reel. Three agents check price history, every store, and coupons and card offers at the same time, then tell you where to buy and if the discount is real.">
+  <meta name="author" content="Deon Menezes">
+  <link rel="canonical" href="https://deonmenezes.com/resources/deal-hunter">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Deal Hunter: the Claude skill that finds the cheapest real price">
+  <meta property="og:description" content="Three Claude agents check price history, every store, and coupons and card offers, then tell you where to buy. Copy the skill for free.">
+  <meta property="og:url" content="https://deonmenezes.com/resources/deal-hunter">
+  <meta property="og:image" content="https://deonmenezes.com/assets/img/deal-hunter/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deal Hunter, a Claude Code skill that finds the cheapest real price with three agents">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deal Hunter: the Claude skill that finds the cheapest real price">
+  <meta name="twitter:description" content="Three Claude agents check price history, every store, and coupons and card offers, then tell you where to buy. Copy the skill for free.">
+  <meta name="twitter:image" content="https://deonmenezes.com/assets/img/deal-hunter/og.jpg">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/resources/site-nav.css">
+  <link rel="stylesheet" href="/resources/start-a-startup.css">
+  <style>
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
+    .jump { margin-top: 22px; }
+    .agents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin: var(--head-gap) 0 0; padding: 0; list-style: none; }
+    .agents li { padding: 26px; border-radius: var(--radius); background: var(--surface); color: var(--ink-soft); font-size: 16px; line-height: 1.45; }
+    .agents li .tag { display: block; margin-bottom: 8px; color: var(--accent-ink); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .agents li strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+    .then { margin-top: 26px; padding: 22px 26px; border-radius: var(--radius); background: var(--surface); color: var(--ink-soft); font-size: 17px; line-height: 1.5; }
+    .then strong { color: var(--ink); }
+    .code { margin: 0; padding: 22px 24px; border-radius: 18px; background: #1d1d1f; color: #f5f5f7; font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .rule-list code, .section-intro code, .notes code, .then code { padding: 1px 6px; border-radius: 6px; background: var(--inset); color: var(--ink); font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    .rule-list .code { margin-top: 12px; font-size: 13px; }
+    .prices-wrap { margin-top: var(--head-gap); overflow-x: auto; border-radius: var(--radius); background: var(--surface); }
+    .prices { width: 100%; border-collapse: collapse; font-size: 17px; }
+    .prices th, .prices td { padding: 14px 22px; text-align: left; border-bottom: 1px solid var(--inset); vertical-align: top; }
+    .prices thead th { color: var(--ink-soft); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .prices tbody tr:last-child td { border-bottom: 0; }
+    .prices td.p { color: var(--ink); font-weight: 600; white-space: nowrap; }
+    .prices tr.best td { color: #1a7f37; font-weight: 600; }
+    .chart { margin: 28px 0 0; }
+    .chart img { display: block; width: 100%; height: auto; border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); }
+    .chart figcaption { margin-top: 10px; color: var(--ink-soft); font-size: 14px; }
+    .verdict { margin-top: 26px; padding: 22px 26px; border-radius: var(--radius); background: var(--surface); color: var(--ink-soft); font-size: 17px; line-height: 1.5; }
+    .verdict strong { display: block; margin-bottom: 6px; color: var(--ink); font-size: 21px; letter-spacing: -0.02em; }
+    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin: var(--head-gap) 0 0; padding: 0; list-style: none; }
+    .notes li { padding: 26px; border-radius: var(--radius); background: var(--surface); color: var(--ink-soft); font-size: 16px; line-height: 1.45; }
+    .notes li strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+    .copy-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.7rem; margin: 28px 0 10px; }
+    .copy-btn { border: 0; cursor: pointer; font: inherit; }
+    @media (max-width: 880px) {
+      .agents { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .notes { grid-template-columns: minmax(0, 1fr); }
+      .notes li, .agents li { padding: 20px; }
+      .prices th, .prices td { padding: 12px 14px; font-size: 15px; }
+      .code { padding: 18px; font-size: 13px; }
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RE7YD03ZNX"></script>
+  <script src="/ga.js"></script>
+  <script src="/metricool.js"></script>
+</head>
+<body>
+  <div class="paper" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to the guide</a>
+  <header class="nav">
+    <a class="brand" href="/deon">
+      <span class="brand-pin" aria-hidden="true"></span>
+      <span class="brand-name">Deon Menezes</span>
+      <span class="brand-tag">AI Harness Engineer</span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="/deon#work">Work</a>
+      <a href="/deon#built">Projects</a>
+      <a href="/deon#apps">Apps</a>
+      <a href="/resources" aria-current="page">Resources</a>
+      <a href="/deon#connect">Connect</a>
+      <a href="https://virelity.com" target="_blank" rel="noopener noreferrer" class="nav-virelity">Virelity ↗</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="chip chip-ink" href="/resources">All resources</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Free Claude skill · from the Reel</p>
+          <h1>Deal Hunter: Claude finds you the cheapest real price</h1>
+          <p class="lede">Deal Hunter is a free skill for Claude Code. Ask it for the best deal on anything, and three agents check the price history, every store, and every coupon and card offer at the same time, then tell you exactly where to buy.</p>
+          <p class="actions">
+            <a class="button" href="#skill">Copy the skill</a>
+            <a class="button" href="/assets/skills/deal-hunter/SKILL.md" download>Download SKILL.md</a>
+          </p>
+          <nav class="jump" aria-label="Sections">
+            <a href="#how">How it works</a>
+            <a href="#install">Install</a>
+            <a href="#demo">Real result</a>
+            <a href="#skill">The skill</a>
+          </nav>
+        </div>
+      </header>
+
+      <section id="how" aria-labelledby="how-title">
+        <p class="section-label">How it works</p>
+        <h2 id="how-title">Three agents, one answer.</h2>
+        <p class="section-intro">You name the product. Claude starts three agents at once, each with one job.</p>
+        <ul class="agents">
+          <li><span class="tag">Agent 1 · Researcher</span><strong>Price history</strong>Finds the launch price and what it really sold for over the last 3 to 6 months, so a fake "50% off" shows up. It also checks if a newer model is coming and finds two cheaper alternatives.</li>
+          <li><span class="tag">Agent 2 · Price scanner</span><strong>Every store</strong>Opens the actual product page at every major store in your country: price, shipping, who the seller is, delivery date and return policy. Blocked pages are flagged, not guessed.</li>
+          <li><span class="tag">Agent 3 · Coupon hunter</span><strong>Coupons and card offers</strong>Looks for promo codes, bank and credit card offers, cashback and app-only prices for each store. Every code is marked verified, seen recently or unverified. It never makes one up.</li>
+        </ul>
+        <p class="then"><strong>Then Claude does the maths:</strong> price + shipping + tax − only the discounts you actually qualify for. You get the best deal with a link, a runner-up, a verdict (buy now, fair price with no rush, or fake deal so wait), and a table of every store it checked. It never buys anything, signs in or enters payment details.</p>
+      </section>
+
+      <section class="rules" id="install" aria-labelledby="install-title">
+        <p class="section-label">Install</p>
+        <h2 id="install-title">Set it up in one minute.</h2>
+        <ol class="rule-list">
+          <li>
+            <span class="rule-no" aria-hidden="true">01</span>
+            <div>
+              <h3>Get Claude Code</h3>
+              <p>Deal Hunter is a skill for Claude Code, Anthropic's coding agent. It uses Claude Code's built-in web search and web fetch, so allow them when it asks.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">02</span>
+            <div>
+              <h3>Save the skill file</h3>
+              <p>Make a folder called <code>deal-hunter</code> inside <code>~/.claude/skills/</code> and save <code>SKILL.md</code> in it. Download it above, or copy the full text below. On Mac or Linux, one command does it:</p>
+              <pre class="code">mkdir -p ~/.claude/skills/deal-hunter &amp;&amp; curl -o ~/.claude/skills/deal-hunter/SKILL.md https://deonmenezes.com/assets/skills/deal-hunter/SKILL.md</pre>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">03</span>
+            <div>
+              <h3>Ask for a deal</h3>
+              <p>Open a new Claude Code session and type something like "find me the best deal on AirPods Pro" or "is this a good price?" with a product link. Say your country, and which cards you have if you want card offers counted.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="demo" aria-labelledby="demo-title">
+        <p class="section-label">Real result</p>
+        <h2 id="demo-title">What it found for a Google Fitbit Air.</h2>
+        <p class="section-intro">A real run on 28 Nov 2026 for the Google Fitbit Air in Obsidian, at US stores. Every price below was on the live page when it was checked.</p>
+        <div class="prices-wrap">
+          <table class="prices">
+            <thead>
+              <tr><th scope="col">Store</th><th scope="col">Price</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr class="best"><td>Amazon.com</td><td class="p">$99.00</td><td>Sold by Amazon.com. Cheapest.</td></tr>
+              <tr><td>Best Buy</td><td class="p">$99.99</td><td>Obsidian, new. The page also said "more options from $86.99", which was not checked.</td></tr>
+              <tr><td>Google Store</td><td class="p">$99.99</td><td>Black Friday: $30 off only on the Champagne Gold &amp; Obsidian bundle, ends 12/02.</td></tr>
+              <tr><td>eBay</td><td class="p">$99.99</td><td>Buy It Now, shown as "was $124.99".</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="chart">
+          <img src="/assets/img/deal-hunter/keepa.png" alt="Keepa price history for the Google Fitbit Air Obsidian on Amazon.com, flat between 97 and 100 dollars from May to November" width="1000" height="500" loading="lazy">
+          <figcaption>Amazon.com price history from <a href="https://keepa.com/" target="_blank" rel="noopener noreferrer">Keepa</a>, checked 28 Nov 2026: between $97 and $100 since May.</figcaption>
+        </figure>
+        <div class="verdict">
+          <strong>Verdict: buy on Amazon at $99.00, no rush.</strong>
+          It is the lowest new price of the four stores, and it is a fair price, not a Black Friday drop: it has been $97 to $100 since May. With a Prime Visa you also get 5% back at Amazon.com. Run in India the same day, it caught a "50% off" listing that cost more than Google's own price.
+        </div>
+      </section>
+
+      <section id="skill" aria-labelledby="skill-title">
+        <p class="section-label">The skill</p>
+        <h2 id="skill-title">The full SKILL.md.</h2>
+        <p class="section-intro">Save it as <code>~/.claude/skills/deal-hunter/SKILL.md</code>. Change the store lists to your country if it is not the US or India.</p>
+        <div class="copy-row">
+          <a class="button" href="/assets/skills/deal-hunter.zip" download>Download .zip</a>
+          <button class="button copy-btn" type="button" data-copy="skill-text">Copy the skill file</button>
+        </div>
+        <pre class="code" id="skill-text">---
+name: deal-hunter
+description: Find the cheapest real price for any product (a phone, headphones, shoes, even underwear) during Black Friday or any sale, using three parallel agents - a researcher, a price scanner and a coupon hunter - and return one verified best-deal answer. Use when the user says "find me the best deal on X", "cheapest X", "Black Friday deal for X", "is this a good price", "find coupons for X", or pastes a product link and asks if it's worth it.
+---
+
+# deal-hunter
+
+Goal: the lowest REAL total price (product + shipping + tax - coupons - card offers) for exactly the product the user wants,
+from a trustworthy seller, with proof. Never buy anything, never sign up, never enter payment details.
+
+## 0. Pin down the product (ask only if missing)
+Product + exact variant (model, storage, size, colour), country/currency, budget, deadline, and whether used/refurbished is OK.
+If the user gave a link, read it first.
+
+## 1. Spawn three agents IN PARALLEL (one message, three Agent calls)
+
+**Agent A - Researcher.** Confirm the exact product and its fair price: launch price, typical street price over the last 3-6 months
+(price-history sites, e.g. Keepa/camelcamelcamel/PriceHistory/PriceBefore for India), known fake-MRP patterns, the newer/older model
+trap (is a new version coming soon?), and 2 cheaper alternatives that are genuinely as good. Output: fair price range + verdict rules.
+
+**Agent B - Price scanner.** Check the live price on every major store for the user's country (India: Amazon.in, Flipkart, Croma,
+Reliance Digital, Vijay Sales, Tata CLiQ, the brand's own store; US: Amazon, Best Buy, Walmart, Target, brand store; plus relevant
+specialist stores). For each: price now, shipping, seller name (official/authorised?), delivery date, return policy, and bank/card
+offers shown on the page. Read the actual product pages, not search snippets. Flag blocked pages instead of guessing.
+
+**Agent C - Coupon hunter.** For each store Agent B found, find coupon/promo codes and stackable offers: the store's own offer page,
+bank and card offers, UPI/wallet cashback, first-order codes, app-only prices, newsletter codes, student discounts, cashback portals.
+Mark each code as verified-on-official-page / seen-recently / unverified. Never invent codes.
+
+## 2. Combine (the main agent)
+Compute the final payable price per store: price + shipping + tax - realistic stackable discounts (only ones the user qualifies for;
+ask which bank cards/UPI they have if it matters). Check against Agent A's fair range: call out fake discounts (inflated MRP,
+"effective price" with max trade-in, price raised before the sale).
+
+## 3. Answer (short)
+1. **Best deal:** store, final price, how to get it (coupon/card), link, ends when, seller and return policy.
+2. Runner-up and the cheapest alternative product, if worth it.
+3. Verdict: "buy now" / "fair, no rush" / "fake deal, wait" with one reason from the price history.
+4. A table of every store checked (price, shipping, offers, final).
+Every price must have a link and the time it was checked.</pre>
+      </section>
+
+      <section id="keep-in-mind" aria-labelledby="keep-title">
+        <p class="section-label">Keep in mind</p>
+        <h2 id="keep-title">Prices move fast.</h2>
+        <ul class="notes">
+          <li><strong>Check before you pay.</strong>Every price comes with a link and the time it was checked. Open the link and confirm it before you buy.</li>
+          <li><strong>Some stores block bots.</strong>When a store page will not load, the skill says so instead of guessing a price.</li>
+          <li><strong>Card offers need the card.</strong>Bank and card discounts only count if you have that card, so tell Claude which ones you have.</li>
+          <li><strong>It does not shop for you.</strong>It finds and compares. You still click buy yourself.</li>
+        </ul>
+      </section>
+
+      <section class="reading" id="links" aria-labelledby="links-title">
+        <p class="section-label">Links</p>
+        <h2 id="links-title">Everything you need.</h2>
+        <ul class="reading-list">
+          <li><a href="/assets/skills/deal-hunter/SKILL.md" download><strong>SKILL.md</strong><em>The skill file</em></a></li>
+          <li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer"><strong>Skills in Claude Code</strong><em>Anthropic's official docs ↗</em></a></li>
+          <li><a href="/resources/skill-files"><strong>How to build your own Claude skill file</strong><em>My guide</em></a></li>
+          <li><a href="https://keepa.com/" target="_blank" rel="noopener noreferrer"><strong>Keepa</strong><em>Amazon price history ↗</em></a></li>
+        </ul>
+      </section>
+
+      <aside class="closing">
+        <p>Checked on 28 Nov 2026.</p>
+        <strong>A discount is only real if the price history agrees.</strong>
+        <a class="button" href="https://www.instagram.com/deon_tech/" target="_blank" rel="noopener noreferrer">Follow @deon_tech for more ↗</a>
+      </aside>
+    </article>
+  </main>
+  <footer><span>Written by Deon Menezes · Not affiliated with Anthropic, Google or any store · No affiliate links</span><a href="/resources">More free resources →</a></footer>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = document.getElementById(btn.dataset.copy).innerText;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied ✓';
+          setTimeout(function () { btn.textContent = 'Copy the skill file'; }, 1800);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
