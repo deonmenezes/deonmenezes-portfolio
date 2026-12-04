@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Every AI concept you should know · Deon Menezes</title>
+  <meta name="description" content="25 AI words explained in plain English, from neural networks and transformers to context windows, agents and world models. A definition, how it works and an everyday example for each.">
+  <meta name="author" content="Deon Menezes">
+  <link rel="canonical" href="https://deonmenezes.com/resources/ai-concepts">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Every AI concept you should know">
+  <meta property="og:description" content="25 AI words explained in plain English, from neural networks and transformers to context windows, agents and world models. A definition, how it works and an everyday example for each.">
+  <meta property="og:url" content="https://deonmenezes.com/resources/ai-concepts">
+  <meta property="og:image" content="https://deonmenezes.com/assets/img/ai-concepts/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Every AI concept you should know, explained in plain English">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Every AI concept you should know">
+  <meta name="twitter:description" content="25 AI words explained in plain English, from neural networks and transformers to context windows, agents and world models. A definition, how it works and an everyday example for each.">
+  <meta name="twitter:image" content="https://deonmenezes.com/assets/img/ai-concepts/og.jpg">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/resources/site-nav.css">
+  <link rel="stylesheet" href="/resources/start-a-startup.css">
+  <style>
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
+    .tutorial { margin-top: clamp(2rem, 5vw, 3rem); }
+    .tutorial-frame { position: relative; margin-top: 1.4rem; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--ink); box-shadow: var(--shadow-sm); }
+    .tutorial-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .def { font-size: 1.08rem; }
+    .rule-list p { margin: 0.45rem 0 0; }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1.4rem 0 0; }
+    .toc a { display: inline-block; padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--paper-2, #f5f5f7); text-decoration: none; }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RE7YD03ZNX"></script>
+  <script src="/ga.js"></script>
+  <script src="/metricool.js"></script>
+</head>
+<body>
+  <div class="paper" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to the guide</a>
+  <header class="nav">
+    <a class="brand" href="/deon">
+      <span class="brand-pin" aria-hidden="true"></span>
+      <span class="brand-name">Deon Menezes</span>
+      <span class="brand-tag">AI Harness Engineer</span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="/deon#work">Work</a>
+      <a href="/deon#built">Projects</a>
+      <a href="/deon#apps">Apps</a>
+      <a href="/resources" aria-current="page">Resources</a>
+      <a href="/deon#connect">Connect</a>
+      <a href="https://virelity.com" target="_blank" rel="noopener noreferrer" class="nav-virelity">Virelity ↗</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="chip chip-ink" href="/resources">All resources</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI basics · from the Reel</p>
+          <h1>Every AI concept you should know</h1>
+          <p class="lede">Every AI word you keep hearing, explained in plain English: 25 of them, from neural networks to world models. Each one has what it is, how it works and an everyday example.</p>
+          <ul class="toc" aria-label="Parts">
+            <li><a href="#g1">The foundations</a></li><li><a href="#g2">How models are built</a></li><li><a href="#g3">Language models</a></li><li><a href="#g4">What AI does now</a></li><li><a href="#g5">Running AI</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <section class="rules" id="g1" aria-labelledby="g1-title">
+        <p class="section-label">Part 1</p>
+        <h2 id="g1-title">The foundations</h2>
+        <ol class="rule-list">
+          <li>
+            <span class="rule-no" aria-hidden="true">01</span>
+            <div>
+              <h3>AI (artificial intelligence)</h3>
+              <p class="def">Computer systems that do tasks that normally need human intelligence, like understanding language, recognising images, making decisions or solving problems.</p><p><strong>How it works:</strong> AI is the umbrella word. It covers everything from the hand-written rules in an old chess program to ChatGPT. Most modern AI is built with machine learning, which means it learned from data instead of being told what to do.</p><p><strong>Types:</strong> <em>Narrow AI</em> does one job well (spam filters, face unlock); <em>general AI (AGI)</em> would match humans at most tasks and doesn't exist yet. Older AI used hand-written rules (<em>symbolic AI</em> / expert systems); modern AI mostly uses <em>machine learning</em>.</p><p><strong>Example:</strong> Face unlock on your phone, YouTube recommendations and ChatGPT are all AI.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">02</span>
+            <div>
+              <h3>Machine learning</h3>
+              <p class="def">A type of AI where the computer learns patterns from data to make predictions, instead of being programmed with the rules.</p><p><strong>How it works:</strong> In normal programming you write the rules and the computer follows them. In machine learning you give the computer lots of examples with the right answers, and it works out the rules itself. Then it uses those rules on new examples it has never seen.</p><p><strong>Types:</strong> <em>Supervised learning</em> learns from labelled examples (emails marked spam / not spam). <em>Unsupervised learning</em> finds patterns in unlabelled data (grouping customers by behaviour). <em>Reinforcement learning</em> learns by trial and error from rewards (AlphaGo, robots). Common methods: linear regression, decision trees, clustering, neural networks.</p><p><strong>Example:</strong> Show it 100,000 emails marked "spam" or "not spam", and it learns what spam looks like, even when spammers change their wording.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">03</span>
+            <div>
+              <h3>Training</h3>
+              <p class="def">The process of feeding a model data and adjusting its internal numbers again and again so its predictions get less wrong.</p><p><strong>How it works:</strong> The model makes a guess, compares it with the right answer, measures how wrong it was (the "loss"), and adjusts its numbers slightly to do better next time. This repeats millions or billions of times. Training big models takes weeks on thousands of GPUs and costs millions of dollars, but it only has to happen once.</p><p><strong>Types:</strong> <em>Pre-training</em> (learning from a huge general dataset), <em>fine-tuning</em> (extra training on a smaller, specific dataset), <em>RLHF</em> (reinforcement learning from human feedback: humans rate answers and the model learns to give the ones they prefer). Under the hood: a <em>loss function</em> measures the error and <em>gradient descent</em> reduces it.</p><p><strong>Example:</strong> A model guesses "dog" for a cat photo, gets told it's wrong, and adjusts. After millions of photos, it rarely gets it wrong.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">04</span>
+            <div>
+              <h3>Model</h3>
+              <p class="def">The trained result of machine learning: a maths function with learned numbers that turns an input into an output.</p><p><strong>How it works:</strong> Once training is done, everything the model learned is stored as numbers in a file. You give it an input (a question, a photo, a sound) and it runs that input through those numbers to produce an output (an answer, a label, a prediction).</p><p><strong>Types:</strong> <em>Closed models</em> are only available through an app or API (GPT, Claude, Gemini). <em>Open-weight models</em> let you download the file and run it yourself (Llama, Mistral, DeepSeek, Qwen). Models also differ by input type: text, image, audio, video, or <em>multimodal</em> (several at once).</p><p><strong>Example:</strong> GPT-4, Claude and Llama are all models. On your computer, an open model like Llama is literally a file of a few gigabytes.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="rules" id="g2" aria-labelledby="g2-title">
+        <p class="section-label">Part 2</p>
+        <h2 id="g2-title">How models are built</h2>
+        <ol class="rule-list">
+          <li>
+            <span class="rule-no" aria-hidden="true">05</span>
+            <div>
+              <h3>Neural network</h3>
+              <p class="def">A type of model made of layers of simple connected units ("neurons"), loosely inspired by the brain, where each unit passes numbers to the units in the next layer.</p><p><strong>How it works:</strong> There's an input layer (for example the pixels of a photo), one or more hidden layers in the middle, and an output layer (for example "cat" or "dog"). Each unit takes numbers from the layer before, multiplies each by a weight, adds them up, applies a simple function, and passes the result on. One unit does almost nothing. Millions of them together can recognise faces or translate languages.</p><p><strong>Types:</strong> <em>Feedforward networks</em> (the basic kind), <em>CNNs</em> (convolutional neural networks, good at images), <em>RNNs</em> (recurrent neural networks, the old way of handling text and speech in order), and <em>transformers</em> (today's standard for language and more).</p><p><strong>Example:</strong> A network that reads handwritten numbers takes in the pixels and outputs which digit, 0 to 9, it thinks it is.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">06</span>
+            <div>
+              <h3>Weights / parameters</h3>
+              <p class="def">The numbers inside a neural network that decide how strongly each unit affects the next. Training means adjusting these numbers.</p><p><strong>How it works:</strong> Think of them as knobs on a giant mixing desk. Each knob controls how much one connection counts. When people say a model has "70 billion parameters", they mean it has 70 billion of these knobs. More parameters usually means the model can learn more, but it also needs more memory and computing power.</p><p><strong>Types:</strong> <em>Weights</em> scale each connection; <em>biases</em> are extra numbers that shift a unit's output up or down. Together they're the parameters. Model size is usually quoted in parameters: 7B, 70B, 400B+ (B = billion).</p><p><strong>Example:</strong> GPT-3 had 175 billion parameters.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">07</span>
+            <div>
+              <h3>Backpropagation</h3>
+              <p class="def">The method used in training to work out how much each weight contributed to a wrong answer, so every weight can be adjusted to reduce the mistake.</p><p><strong>How it works:</strong> After the network makes a guess, the error is sent backwards through the network, layer by layer. For every weight, it calculates which direction to turn it (up or down) and by how much to make the error smaller. A step called gradient descent then actually nudges each weight a tiny bit in that direction. Repeat millions of times and the network gets good.</p><p><strong>Types:</strong> Backpropagation calculates the <em>gradients</em> (which way and how much to turn each knob); <em>gradient descent</em> uses them to update the weights. The <em>learning rate</em> sets how big each nudge is: too big and training goes unstable, too small and it takes forever. <em>Adam</em> is the most common optimizer that does the updating.</p><p><strong>Example:</strong> The network said "dog" for a cat. Backpropagation finds the knobs that pushed it towards "dog" and turns each one slightly the other way.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">08</span>
+            <div>
+              <h3>Deep learning</h3>
+              <p class="def">Machine learning that uses neural networks with many layers.</p><p><strong>How it works:</strong> "Deep" just means lots of layers. Each layer learns something a bit more complex than the one before. In an image model, early layers detect edges, middle layers detect shapes like eyes and ears, and later layers recognise whole objects. Nobody programs what each layer looks for; it learns that during training.</p><p><strong>Types:</strong> CNNs for images, RNNs for older speech and text systems, transformers for language, and <em>diffusion models</em> for generating images and video (Midjourney, Sora, Veo), which learn to turn random noise into a picture step by step.</p><p><strong>Example:</strong> In 2012, a deep network called AlexNet won an image-recognition contest by a huge margin. That win started the modern AI boom.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">09</span>
+            <div>
+              <h3>GPU (graphics processing unit)</h3>
+              <p class="def">A chip designed to do thousands of calculations at the same time, which makes it fast at training and running AI.</p><p><strong>How it works:</strong> A normal CPU is like a few very smart workers doing tasks one after another. A GPU is like thousands of simpler workers all doing small sums at once. Neural networks are mostly huge piles of simple multiplications, so GPUs do them far faster. They were invented for video games, which is why Nvidia, a gaming chip company, became one of the most valuable companies in the world.</p><p><strong>Types:</strong> Nvidia GPUs (H100, B200) dominate, mostly because of <em>CUDA</em>, their software for programming them. Alternatives: Google's <em>TPUs</em> (tensor processing units), AMD's MI300 chips, and specialised inference chips from Groq and Cerebras.</p><p><strong>Example:</strong> AlexNet was trained on two gaming graphics cards. Today's big models are trained on tens of thousands of GPUs.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="rules" id="g3" aria-labelledby="g3-title">
+        <p class="section-label">Part 3</p>
+        <h2 id="g3-title">Language models</h2>
+        <ol class="rule-list">
+          <li>
+            <span class="rule-no" aria-hidden="true">10</span>
+            <div>
+              <h3>Transformer</h3>
+              <p class="def">A neural network design that uses a mechanism called attention to process all the words in a text at once, instead of one by one.</p><p><strong>How it works:</strong> Older language models read text in order, one word at a time, and tended to forget the start of long passages. The transformer, introduced by Google researchers in the 2017 paper "Attention Is All You Need", looks at the whole text at once and works out how the words relate to each other. Because it processes everything in parallel, it can be trained on far more data, far faster. Almost every major AI model today is built on it.</p><p><strong>Types:</strong> <em>Encoder</em> models read and understand text (BERT, used in Google Search). <em>Decoder</em> models generate text (GPT, Claude, Llama). <em>Encoder-decoder</em> models do both, for example translation (T5). Transformers now also power image, audio and video models.</p><p><strong>Example:</strong> The "T" in ChatGPT stands for transformer (Generative Pre-trained Transformer).</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">11</span>
+            <div>
+              <h3>Attention</h3>
+              <p class="def">The part of a transformer that lets each word weigh how relevant every other word is, to work out its meaning in context.</p><p><strong>How it works:</strong> For every word, the model scores how much each other word matters to it, then blends in information from the words that score highest. This is how the model handles words with more than one meaning, and words like "it" that point back to something earlier.</p><p><strong>Types:</strong> <em>Self-attention</em>: words in the same text attend to each other. <em>Multi-head attention</em>: the model runs several attentions in parallel, each looking for a different kind of relationship (grammar, meaning, who "it" refers to). Mechanically, each token makes a <em>query</em>, <em>key</em> and <em>value</em>, and the query-key match decides how much of each value to blend in.</p><p><strong>Example:</strong> In "I sat on the bank and watched the river", attention lets "bank" focus on "river", so the model knows it means a riverbank and not a money bank.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">12</span>
+            <div>
+              <h3>LLM (large language model)</h3>
+              <p class="def">A very large transformer trained on huge amounts of text to predict the next token.</p><p><strong>How it works:</strong> During training, the model reads billions of sentences and keeps guessing the next word, adjusting itself every time it's wrong. To get good at that, it has to pick up grammar, facts, reasoning patterns and even some coding. After that first stage (pre-training), it gets more training on human feedback so it follows instructions and behaves like a helpful assistant. When you chat with it, it writes its answer one token at a time, each time picking a likely next token.</p><p><strong>Types:</strong> The recipe has three stages: <em>pre-training</em> on internet-scale text, <em>instruction tuning</em> on example conversations, and <em>RLHF</em> so answers match what people prefer. When it writes, <em>temperature</em> controls randomness: low means predictable, high means creative.</p><p><strong>Example:</strong> ChatGPT, Claude, Gemini and Llama are LLMs.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">13</span>
+            <div>
+              <h3>Token</h3>
+              <p class="def">The unit of text an LLM reads and writes: a whole word or a piece of a word.</p><p><strong>How it works:</strong> Before the model sees your text, a tokenizer splits it into chunks from a fixed vocabulary. Common words are usually one token; rare or long words get split into several. In English, one token is about three quarters of a word on average. AI pricing and context limits are measured in tokens.</p><p><strong>Types:</strong> Most LLMs use <em>byte-pair encoding (BPE)</em>, which builds its vocabulary by repeatedly merging the most common pairs of characters. Each model family has its own tokenizer, so the same sentence can be a different number of tokens in Claude, GPT or Gemini. You pay for <em>input tokens</em> (what you send) and <em>output tokens</em> (what it writes), and output usually costs more.</p><p><strong>Example:</strong> "Understanding" might be split into "under" + "stand" + "ing". That's also why LLMs used to miscount the r's in "strawberry": they see chunks, not letters.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">14</span>
+            <div>
+              <h3>Reasoning model</h3>
+              <p class="def">An LLM trained to work through a problem in steps (a "chain of thought") before giving its final answer.</p><p><strong>How it works:</strong> Instead of answering straight away, the model writes out its thinking first: breaking the problem down, trying approaches, checking its work. It's trained with reinforcement learning, which rewards it when the final answer is correct, so it learns which kinds of thinking lead to right answers. It's slower and costs more per answer, but it's much better at maths, coding and logic.</p><p><strong>Types:</strong> <em>Chain-of-thought prompting</em> (just asking a normal model to "think step by step"), <em>reinforcement learning with verifiable rewards</em> (training on maths and code problems with checkable answers), and <em>test-time compute</em> (letting the model think longer on harder problems, which tends to give better answers).</p><p><strong>Example:</strong> OpenAI's o1 and o3, DeepSeek R1 and Claude's extended thinking mode are reasoning models.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="rules" id="g4" aria-labelledby="g4-title">
+        <p class="section-label">Part 4</p>
+        <h2 id="g4-title">What AI does now</h2>
+        <ol class="rule-list">
+          <li>
+            <span class="rule-no" aria-hidden="true">15</span>
+            <div>
+              <h3>Coding model</h3>
+              <p class="def">An LLM trained specifically on code to write, explain, debug and fix software.</p><p><strong>How it works:</strong> It's trained on huge amounts of public code plus normal text. Code is a great training area because answers can be checked automatically: you run the code and the tests either pass or fail. That gives the model a clear right-or-wrong signal it can practise on millions of times without a human marking anything.</p><p><strong>Types:</strong> <em>Autocomplete</em> suggests the next line as you type (early GitHub Copilot). <em>Chat</em> answers coding questions. <em>Agentic coding</em> takes a whole task, edits many files and runs the tests itself (Claude Code, Codex). Benchmarks: <em>HumanEval</em> (small functions), <em>SWE-bench</em> (real GitHub bugs), <em>Terminal-Bench</em> (tasks in a terminal).</p><p><strong>Example:</strong> The test everyone quotes is SWE-bench, which gives a model real bugs from real GitHub projects and checks whether its fix passes the project's own tests.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">16</span>
+            <div>
+              <h3>AI agent</h3>
+              <p class="def">An AI system that uses tools and decides its own next step, in a loop, until it reaches a goal.</p><p><strong>How it works:</strong> A chatbot only answers. An agent gets a goal, then repeats a cycle: think about what to do next, use a tool (search the web, run code, read a file, click a button), look at the result, decide the next step. It keeps going until the job is done or it gets stuck. The key difference from a fixed workflow is that the AI makes the decisions, not a human-written script.</p><p><strong>Types:</strong> <em>Tool calling / function calling</em> (the model outputs a structured request like "search('weather Mumbai')" and the system runs it). <em>ReAct</em> (reason, then act, then observe, repeat). <em>Workflows vs agents</em>: in a workflow a human wrote the steps; in an agent the model picks them. <em>Multi-agent systems</em> split a job between several agents, like a researcher and a writer.</p><p><strong>Example:</strong> You tell a coding agent "fix the login bug". It reads the code, runs the tests, sees them fail, edits a file, runs the tests again, and reports back when they pass.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">17</span>
+            <div>
+              <h3>Harness</h3>
+              <p class="def">The software around a model that connects it to tools, feeds it context, sets its permissions and runs its agent loop.</p><p><strong>How it works:</strong> A model on its own only turns text into text. It can't open files, run commands or remember yesterday. The harness does all of that: it gives the model its tools, decides what information goes into its context window, asks you for permission before risky actions, saves notes and memory, and keeps the loop running. The same model can perform very differently depending on the harness around it.</p><p><strong>Types:</strong> The usual parts: the <em>loop</em> (keep going until done), <em>tools</em> (files, terminal, browser), <em>context management</em> (choosing what goes into the context window, summarising old parts), <em>memory</em> (notes saved between sessions), and <em>permissions / guardrails</em> (what it may do without asking). <em>MCP (Model Context Protocol)</em> is a standard way to plug new tools into a harness.</p><p><strong>Example:</strong> Claude Code, Codex and Cursor are harnesses. If the model is the engine, the harness is the car.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">18</span>
+            <div>
+              <h3>Context window</h3>
+              <p class="def">The maximum number of tokens a model can take in and consider at one time.</p><p><strong>How it works:</strong> Everything the model "knows" during a conversation has to fit in this window: your messages, its replies, any documents or code you've given it, and its instructions. Anything that doesn't fit, it simply can't see. Bigger windows let it handle longer documents and bigger codebases, but they cost more and the model can still miss details buried in the middle.</p><p><strong>Types:</strong> When information doesn't fit, systems use <em>RAG (retrieval-augmented generation)</em>, which searches your documents and puts only the relevant parts into the window, or <em>compaction</em>, which summarises older parts of the chat to free up space. Window sizes range from about 8,000 tokens in older models to a million or more in some current ones.</p><p><strong>Example:</strong> A 200,000-token context window holds roughly 150,000 words, about the length of a long novel.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="rules" id="g5" aria-labelledby="g5-title">
+        <p class="section-label">Part 5</p>
+        <h2 id="g5-title">Running AI</h2>
+        <ol class="rule-list">
+          <li>
+            <span class="rule-no" aria-hidden="true">19</span>
+            <div>
+              <h3>Inference</h3>
+              <p class="def">Using a trained model to produce an output.</p><p><strong>How it works:</strong> Training is when the model learns, and it happens once. Inference is when the model is used, and it happens every time anyone asks it something. For an LLM, inference means taking your prompt and generating the answer token by token. Because millions of people use these models every day, the total cost of inference becomes huge.</p><p><strong>Types:</strong> <em>Prefill</em>: the model reads your whole prompt at once (fast, done in parallel). <em>Decode</em>: it writes the answer one token at a time (slower). Key numbers: <em>time to first token</em> (how long before it starts answering) and <em>tokens per second</em> (how fast it types).</p><p><strong>Example:</strong> Every message you send to ChatGPT is one inference.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">20</span>
+            <div>
+              <h3>Inference engineering</h3>
+              <p class="def">The work of making trained models run faster, cheaper and for more users at the same time.</p><p><strong>How it works:</strong> Inference engineers work on speed (how fast the first word appears and how fast the rest follows), throughput (how many users one GPU can serve) and cost per token. They use tricks like KV caching, batching, quantization and speculative decoding, plus choosing the right hardware.</p><p><strong>Types:</strong> KV caching, batching, quantization, speculative decoding, <em>model distillation</em> (training a small model to copy a big one), and <em>parallelism</em> (splitting one model across several GPUs). Popular inference engines that do this work: <em>vLLM</em>, <em>SGLang</em>, <em>TensorRT-LLM</em> and <em>llama.cpp</em>.</p><p><strong>Example:</strong> It's the reason one AI app answers instantly while another one keeps spinning, and why the price per token keeps dropping.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">21</span>
+            <div>
+              <h3>KV cache (key-value cache)</h3>
+              <p class="def">Storing the attention calculations already done for earlier tokens so the model reuses them instead of redoing them for every new token.</p><p><strong>How it works:</strong> An LLM writes one token at a time, and every new token needs to "attend" to all the tokens before it. Without a cache, the model would redo the maths for the whole conversation at every step. The KV cache saves each earlier token's results (its "keys" and "values") in GPU memory, so each new token only needs its own calculation. The trade-off is that the cache takes up a lot of memory, especially in long chats.</p><p><strong>Types:</strong> <em>PagedAttention</em> (used by vLLM) stores the cache in small pages like a computer's memory, instead of reserving one big block per user, so far less memory is wasted. <em>Prefix caching</em> reuses the cache when many requests start the same way, like a long system prompt, which is why cached input tokens are cheaper on many APIs.</p><p><strong>Example:</strong> It's like keeping notes while you read a book, instead of rereading the book from page one every time you turn a page.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">22</span>
+            <div>
+              <h3>Batching</h3>
+              <p class="def">Processing several users' requests together in one pass on the GPU, so the hardware is used fully and each answer costs less.</p><p><strong>How it works:</strong> A GPU running one request at a time leaves most of its power unused, because most of the time goes into loading the model's weights from memory. With batching, the weights are loaded once and used for many requests at the same time. Modern servers use continuous batching: new requests join the batch the moment others finish, so the GPU never sits idle.</p><p><strong>Types:</strong> <em>Static batching</em> waits until a whole group finishes before starting the next one, so short answers wait for long ones. <em>Continuous batching</em> swaps in new requests the moment any request finishes. That's the modern standard, and it can serve several times more users on the same GPU.</p><p><strong>Example:</strong> A bus carrying 50 people instead of 50 separate taxis. Same road, much cheaper per person.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">23</span>
+            <div>
+              <h3>Quantization</h3>
+              <p class="def">Storing a model's numbers with fewer bits, so it uses less memory and runs faster, with a small loss in accuracy.</p><p><strong>How it works:</strong> Model weights are normally stored in 16 bits each, which allows about 65,000 possible values per number. Quantization rounds them to 8 bits (256 values) or even 4 bits (16 values). The model gets much smaller, and because the slow part of running AI is usually moving numbers out of memory, it also gets faster. 8-bit usually loses almost nothing; 4-bit loses a little.</p><p><strong>Types:</strong> <em>Post-training quantization (PTQ)</em> shrinks an already trained model; this is the common route. <em>Quantization-aware training (QAT)</em> trains the model knowing it will be shrunk, so it loses less. Formats: INT8, INT4, FP8, FP4. Methods and file types you'll see: <em>GPTQ</em>, <em>AWQ</em> and <em>GGUF</em> (the one used by llama.cpp and Ollama for running models on laptops).</p><p><strong>Example:</strong> An 8-billion-parameter model is about 16 GB at full size and about 5 GB at 4 bits, small enough to run on a laptop. It's like rounding ₹99.87 to ₹100.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">24</span>
+            <div>
+              <h3>Speculative decoding</h3>
+              <p class="def">A technique where a small, fast model guesses the next few tokens and the big model checks them all at once, so the answer comes out faster but is the same.</p><p><strong>How it works:</strong> The big model is slow because it makes one token per step. The small "draft" model quickly guesses, say, the next five tokens. The big model then checks all five in a single step, which costs about the same as making one. It keeps every guess it agrees with, up to the first one it rejects, and writes that token itself. The output is exactly what the big model would have written alone, just two to three times faster.</p><p><strong>Types:</strong> <em>Draft-model</em> speculation (a separate small model guesses). <em>Medusa</em> and <em>EAGLE</em> add small extra prediction heads to the big model itself, so no second model is needed. <em>Prompt lookup</em> copies likely tokens from your own prompt, which works well when editing code or documents.</p><p><strong>Example:</strong> An intern drafts the next few lines, and the boss just ticks or crosses them instead of writing every word.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">25</span>
+            <div>
+              <h3>World model</h3>
+              <p class="def">An AI model that learns how an environment works, so it can predict what will happen next, especially after an action.</p><p><strong>How it works:</strong> LLMs learn about the world from text. A world model learns from video, images and interaction, so it picks up how things actually behave: objects fall, things stay where they were when you look away, a car turns when you steer it. Given the current situation and an action, it predicts the next situation. That lets robots and self-driving cars practise millions of times in a simulated world before they act in the real one.</p><p><strong>Types:</strong> <em>Video world models</em> generate the next frames of a scene in response to actions (Genie 3, and in a sense Sora and Veo). <em>Latent world models</em> predict in a compressed internal representation instead of pixels: Yann LeCun's <em>JEPA</em> approach. <em>Simulation for robotics</em>: Nvidia Cosmos and others generate training worlds for robots and self-driving cars.</p><p><strong>Example:</strong> Google DeepMind's Genie 3 (August 2025) turns a text description into a world you can walk around in, live, and remembers changes, like paint on a wall, for a few minutes.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <aside class="closing">
+        <p>Written on 2026-12-02. Checked on 2026-12-04.</p>
+        <strong>Learn these 25 words and you can follow almost any AI conversation.</strong>
+        <a class="button" href="https://www.instagram.com/deon_tech/" target="_blank" rel="noopener noreferrer">Follow @deon_tech for more ↗</a>
+      </aside>
+    </article>
+  </main>
+  <footer><span>Written by Deon Menezes</span><a href="/resources">More free resources →</a></footer>
+</body>
+</html>
