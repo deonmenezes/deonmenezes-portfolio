@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make your website post-quantum: the free Claude skill · Deon Menezes</title>
+  <meta name="description" content="The free Claude Code skill from the Reel. It checks your site for hybrid ML-KEM key exchange and a P-256 CA key in your certificate chain, then fixes both on nginx, Apache, Caddy, HAProxy, Node.js or managed hosting.">
+  <meta name="author" content="Deon Menezes">
+  <link rel="canonical" href="https://deonmenezes.com/resources/post-quantum">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Make your website post-quantum: the free Claude skill">
+  <meta property="og:description" content="A free Claude Code skill that turns on hybrid ML-KEM and moves your certificate off a P-256 chain, then proves it with a before and after check.">
+  <meta property="og:url" content="https://deonmenezes.com/resources/post-quantum">
+  <meta property="og:image" content="https://deonmenezes.com/assets/img/post-quantum/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to do it: 1. Hybrid ML-KEM, 2. P-384 certificate">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Make your website post-quantum: the free Claude skill">
+  <meta name="twitter:description" content="A free Claude Code skill that turns on hybrid ML-KEM and moves your certificate off a P-256 chain, then proves it with a before and after check.">
+  <meta name="twitter:image" content="https://deonmenezes.com/assets/img/post-quantum/og.jpg">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/resources/site-nav.css">
+  <link rel="stylesheet" href="/resources/start-a-startup.css">
+  <style>
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
+    .jump { margin-top: 22px; }
+    .agents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin: var(--head-gap) 0 0; padding: 0; list-style: none; }
+    .agents li { padding: 26px; border-radius: var(--radius); background: var(--surface); color: var(--ink-soft); font-size: 16px; line-height: 1.45; }
+    .agents li .tag { display: block; margin-bottom: 8px; color: var(--accent-ink); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .agents li strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+    .then { margin-top: 26px; padding: 22px 26px; border-radius: var(--radius); background: var(--surface); color: var(--ink-soft); font-size: 17px; line-height: 1.5; }
+    .then strong { color: var(--ink); }
+    .code { margin: 0; padding: 22px 24px; border-radius: 18px; background: #1d1d1f; color: #f5f5f7; font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .rule-list code, .section-intro code, .notes code, .then code { padding: 1px 6px; border-radius: 6px; background: var(--inset); color: var(--ink); font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    .rule-list .code { margin-top: 12px; font-size: 13px; }
+    .prices-wrap { margin-top: var(--head-gap); overflow-x: auto; border-radius: var(--radius); background: var(--surface); }
+    .prices { width: 100%; border-collapse: collapse; font-size: 17px; }
+    .prices th, .prices td { padding: 14px 22px; text-align: left; border-bottom: 1px solid var(--inset); vertical-align: top; }
+    .prices thead th { color: var(--ink-soft); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .prices tbody tr:last-child td { border-bottom: 0; }
+    .prices td.p { color: var(--ink); font-weight: 600; white-space: nowrap; }
+    .prices tr.best td { color: #1a7f37; font-weight: 600; }
+    .chart { margin: 28px 0 0; }
+    .chart img { display: block; width: 100%; height: auto; border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); }
+    .chart figcaption { margin-top: 10px; color: var(--ink-soft); font-size: 14px; }
+    .verdict { margin-top: 26px; padding: 22px 26px; border-radius: var(--radius); background: var(--surface); color: var(--ink-soft); font-size: 17px; line-height: 1.5; }
+    .verdict strong { display: block; margin-bottom: 6px; color: var(--ink); font-size: 21px; letter-spacing: -0.02em; }
+    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin: var(--head-gap) 0 0; padding: 0; list-style: none; }
+    .notes li { padding: 26px; border-radius: var(--radius); background: var(--surface); color: var(--ink-soft); font-size: 16px; line-height: 1.45; }
+    .notes li strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+    .copy-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.7rem; margin: 28px 0 10px; }
+    .copy-btn { border: 0; cursor: pointer; font: inherit; }
+    @media (max-width: 880px) {
+      .agents { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .notes { grid-template-columns: minmax(0, 1fr); }
+      .notes li, .agents li { padding: 20px; }
+      .prices th, .prices td { padding: 12px 14px; font-size: 15px; }
+      .code { padding: 18px; font-size: 13px; }
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RE7YD03ZNX"></script>
+  <script src="/ga.js"></script>
+  <script src="/metricool.js"></script>
+</head>
+<body>
+  <div class="paper" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to the guide</a>
+  <header class="nav">
+    <a class="brand" href="/deon">
+      <span class="brand-pin" aria-hidden="true"></span>
+      <span class="brand-name">Deon Menezes</span>
+      <span class="brand-tag">AI Harness Engineer</span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="/deon#work">Work</a>
+      <a href="/deon#built">Projects</a>
+      <a href="/deon#apps">Apps</a>
+      <a href="/resources" aria-current="page">Resources</a>
+      <a href="/deon#connect">Connect</a>
+      <a href="https://virelity.com" target="_blank" rel="noopener noreferrer" class="nav-virelity">Virelity ↗</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="chip chip-ink" href="/resources">All resources</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Free Claude skill · from the Reel</p>
+          <h1>Make your website post-quantum, automatically</h1>
+          <p class="lede">A free skill for Claude Code. Give it your domain and it checks two things: whether your site offers hybrid ML-KEM key exchange, and whether your certificate chain uses a P-256 CA key. Then it fixes both on the server or hosting you use, and shows you a before and after.</p>
+          <p class="actions">
+            <a class="button" href="#skill">Copy the skill</a>
+            <a class="button" href="/assets/skills/post-quantum-website/SKILL.md" download>Download SKILL.md</a>
+          </p>
+          <nav class="jump" aria-label="Sections">
+            <a href="#how">What it does</a>
+            <a href="#install">Install</a>
+            <a href="#skill">The skill</a>
+          </nav>
+        </div>
+      </header>
+
+      <section id="how" aria-labelledby="how-title">
+        <p class="section-label">What it does</p>
+        <h2 id="how-title">Two fixes, checked before and after.</h2>
+        <p class="section-intro">The same two steps from the Reel. Claude does the checking and the config for you.</p>
+        <ul class="agents">
+          <li><span class="tag">Step 1</span><strong>Hybrid ML-KEM</strong>Turns on X25519MLKEM768 key exchange (classic X25519 plus ML-KEM-768). It protects your visitors' traffic from being recorded today and decrypted later by a quantum computer.</li>
+          <li><span class="tag">Step 2</span><strong>P-384 certificate chain</strong>Reads every certificate in your chain and flags any CA key on P-256, the key Chrome has announced it will stop trusting. Then it gets you a certificate from a P-384 chain.</li>
+          <li><span class="tag">Proof</span><strong>Before and after</strong>Runs the same checks again at the end and gives you a short table: key exchange, CA keys in the chain, and when the certificate expires.</li>
+        </ul>
+        <p class="then"><strong>Hosting company handles your certificate?</strong> Then there is no server to edit. The skill checks what your provider serves and walks you through the dashboard setting if something is missing. It backs up every config file before editing, tests it before reloading, and asks you before it reloads a live server.</p>
+      </section>
+
+      <section class="rules" id="install" aria-labelledby="install-title">
+        <p class="section-label">Install</p>
+        <h2 id="install-title">Set it up in one minute.</h2>
+        <ol class="rule-list">
+          <li>
+            <span class="rule-no" aria-hidden="true">01</span>
+            <div>
+              <h3>Get Claude Code</h3>
+              <p>This is a skill for Claude Code, Anthropic's coding agent. Run it on the machine that serves your site, or anywhere if your host manages the certificate.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">02</span>
+            <div>
+              <h3>Save the skill file</h3>
+              <p>Make a folder called <code>post-quantum-website</code> inside <code>~/.claude/skills/</code> and save <code>SKILL.md</code> in it. Download it above, or copy the full text below. On Mac or Linux, one command does it:</p>
+              <pre class="code">mkdir -p ~/.claude/skills/post-quantum-website &amp;&amp; curl -o ~/.claude/skills/post-quantum-website/SKILL.md https://deonmenezes.com/assets/skills/post-quantum-website/SKILL.md</pre>
+            </div>
+          </li>
+          <li>
+            <span class="rule-no" aria-hidden="true">03</span>
+            <div>
+              <h3>Ask for it</h3>
+              <p>Open a new Claude Code session and type "make my website post-quantum" with your domain. The ML-KEM check needs OpenSSL 3.5 or newer; if you do not have it, Claude uses Chrome's Security panel instead.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="skill" aria-labelledby="skill-title">
+        <p class="section-label">The skill</p>
+        <h2 id="skill-title">The full SKILL.md.</h2>
+        <p class="section-intro">Save it as <code>~/.claude/skills/post-quantum-website/SKILL.md</code>.</p>
+        <div class="copy-row">
+          <a class="button" href="/assets/skills/post-quantum-website.zip" download>Download .zip</a>
+          <button class="button copy-btn" type="button" data-copy="skill-text">Copy the skill file</button>
+        </div>
+        <pre class="code" id="skill-text">---
+name: post-quantum-website
+description: Make a website ready for post-quantum TLS - check whether it offers hybrid ML-KEM key exchange (X25519MLKEM768) and whether its certificate chain uses a P-256 CA key, then fix both on whatever serves the site (managed hosting, nginx, Apache, Caddy, HAProxy, Node.js) and prove it with a before/after check. Use when the user says "make my website post-quantum", "is my site quantum safe", "enable ML-KEM", "Chrome P-256 certificate warning", "move my certificate to a P-384 chain", or gives a domain and asks if it is ready for the Chrome change.
+---
+
+# post-quantum-website
+
+Two fixes, in this order:
+1. **Hybrid ML-KEM key exchange** (X25519MLKEM768 = X25519 + ML-KEM-768). Protects today's traffic from being recorded now
+   and decrypted later by a quantum computer.
+2. **A certificate whose chain has no P-256 CA key** (a P-384 or RSA chain). Chrome has announced it will stop trusting
+   chains that use a P-256 CA key. P-384 is a stronger classical key; it is not post-quantum.
+
+Post-quantum certificates themselves (Merkle Tree Certificates) are still coming. There is nothing to install for them yet.
+
+Rules: never paste or print private keys. Back up every config file before editing it. Test the config before any
+reload, and ask the user before reloading or restarting a production server. Never delete an existing certificate.
+
+## 0. Ask only what is missing
+The domain(s), and whether the user can reach the server (SSH or a shell) or only a hosting dashboard.
+
+## 1. Confirm the current Chrome rule
+Look up the latest Chrome Root Program policy and announcements for the P-256 CA key change, and tell the user the date
+they give. Do not state a deadline you have not seen on a Chrome or CCADB page.
+
+## 2. Find out who serves TLS
+`curl -sI https://&lt;domain&gt;` and look at the headers (`server`, `cf-ray` = Cloudflare, `x-vercel-id` = Vercel,
+`x-nf-request-id` = Netlify, `x-amz-cf-id` = CloudFront, `x-github-request-id` = GitHub Pages). On a server you control:
+`nginx -V`, `apachectl -v`, `caddy version`, `haproxy -vv`, or the Node app's TLS code.
+
+## 3. Check the key exchange (before)
+Needs OpenSSL 3.5 or newer on the machine running the check (`openssl version`):
+```bash
+openssl s_client -connect &lt;domain&gt;:443 -servername &lt;domain&gt; -groups X25519MLKEM768 &lt;/dev/null 2&gt;&amp;1 | grep -iE "group|temp key|alert"
+```
+X25519MLKEM768 in the output = already on. A handshake failure = the server does not offer it.
+No OpenSSL 3.5? Open the site in a current Chrome, DevTools &gt; Security, and read the key exchange line.
+
+## 4. Check the certificate chain (before)
+```bash
+openssl s_client -connect &lt;domain&gt;:443 -servername &lt;domain&gt; -showcerts &lt;/dev/null 2&gt;/dev/null \
+  | awk '/BEGIN CERT/{n++; p=1} p{print &gt; ("cert" n ".pem")} /END CERT/{p=0}'
+for f in cert*.pem; do echo "== $f"; openssl x509 -in $f -noout -subject -issuer -text | grep -E "subject=|issuer=|Public Key Algorithm|NIST CURVE|ASN1 OID|Public-Key"; done
+```
+cert1 is the site's own certificate; the rest are CA certificates. Also check the root named in the last issuer line.
+Flag any **CA** certificate with `prime256v1` / `P-256`. A P-256 key on the site's own certificate is not what the change is about.
+
+## 5. Fix
+
+### Managed hosting (Cloudflare, Vercel, Netlify, GitHub Pages, CloudFront, Render, Fly...)
+The provider terminates TLS, so there is no server config to edit. Report what step 3 and 4 found. If ML-KEM is missing
+or a CA in the chain is P-256, find the provider's current docs or dashboard setting for post-quantum key exchange and for
+choosing the certificate authority, and walk the user through it. Do not guess setting names.
+
+### nginx (built against OpenSSL 3.5+; check `nginx -V`)
+```nginx
+ssl_protocols TLSv1.2 TLSv1.3;
+ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1:secp384r1;
+```
+`nginx -t`, then `systemctl reload nginx` (with the user's OK).
+
+### Apache (mod_ssl with OpenSSL 3.5+)
+```apache
+SSLOpenSSLConfCmd Groups X25519MLKEM768:X25519:prime256v1:secp384r1
+```
+`apachectl configtest`, then reload.
+
+### Caddy
+Caddy built with Go 1.24 or newer offers X25519MLKEM768 by default. Upgrade an older Caddy. If the Caddyfile has a
+`curves` line, add `x25519mlkem768` to it or remove the line.
+
+### HAProxy (with OpenSSL 3.5+ or AWS-LC)
+```
+global
+    ssl-default-bind-curves X25519MLKEM768:X25519:P-256:P-384
+```
+`haproxy -c -f /etc/haproxy/haproxy.cfg`, then reload.
+
+### Node.js (only if `node -p process.versions.openssl` is 3.5 or newer)
+```js
+https.createServer({ key, cert, ecdhCurve: 'X25519MLKEM768:X25519:P-256:P-384' }, app)
+```
+
+### The certificate
+If step 4 found a P-256 CA key, get a new certificate from a chain without one:
+- **Let's Encrypt:** check its current chains on letsencrypt.org/certificates. Its ECDSA intermediates and roots are P-384.
+  With certbot: `certbot certonly --cert-name &lt;name&gt; --key-type ecdsa --elliptic-curve secp384r1 --force-renewal -d &lt;domain&gt;`
+  (keep the same plugin/webroot options the existing certificate uses: see `/etc/letsencrypt/renewal/&lt;name&gt;.conf`).
+- **A paid CA:** ask for their P-384 (or RSA) chain and install the full chain they give you.
+- **Managed hosting:** pick a CA or certificate type in the dashboard whose chain is not P-256 (see above).
+Point the server at the new full chain, test the config, reload with the user's OK.
+
+## 6. Prove it (after)
+Run steps 3 and 4 again. Answer with a short table:
+
+| check | before | after |
+| --- | --- | --- |
+| hybrid ML-KEM (X25519MLKEM768) | | |
+| CA keys in the chain | | |
+| certificate expires | | |
+
+Then one line on anything left for the user to do (a dashboard setting, a reload they still have to approve).</pre>
+      </section>
+
+      <section id="keep-in-mind" aria-labelledby="keep-title">
+        <p class="section-label">Keep in mind</p>
+        <h2 id="keep-title">What this does and does not do.</h2>
+        <ul class="notes">
+          <li><strong>P-384 is not post-quantum.</strong>It is a stronger classical key. The quantum protection today comes from ML-KEM in the key exchange.</li>
+          <li><strong>Post-quantum certificates come later.</strong>Merkle Tree Certificates are still on the way. There is nothing to install for them yet.</li>
+          <li><strong>Check the date yourself.</strong>The skill looks up Chrome's current rule before it tells you a deadline.</li>
+          <li><strong>Your server, your call.</strong>It never prints private keys and asks before reloading a live server.</li>
+        </ul>
+      </section>
+
+      <section class="reading" id="links" aria-labelledby="links-title">
+        <p class="section-label">Links</p>
+        <h2 id="links-title">Everything you need.</h2>
+        <ul class="reading-list">
+          <li><a href="/assets/skills/post-quantum-website/SKILL.md" download><strong>SKILL.md</strong><em>The skill file</em></a></li>
+          <li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer"><strong>Skills in Claude Code</strong><em>Anthropic's official docs ↗</em></a></li>
+          <li><a href="/resources/skill-files"><strong>How to build your own Claude skill file</strong><em>My guide</em></a></li>
+          <li><a href="https://letsencrypt.org/certificates/" target="_blank" rel="noopener noreferrer"><strong>Let's Encrypt chains</strong><em>Which keys its CAs use ↗</em></a></li>
+        </ul>
+      </section>
+
+      <aside class="closing">
+        <p>Written on 5 Dec 2026.</p>
+        <strong>Record-now, decrypt-later only works on traffic you did not protect.</strong>
+        <a class="button" href="https://www.instagram.com/deon_tech/" target="_blank" rel="noopener noreferrer">Follow @deon_tech for more ↗</a>
+      </aside>
+    </article>
+  </main>
+  <footer><span>Written by Deon Menezes · Not affiliated with Anthropic, Google or any certificate authority · No affiliate links</span><a href="/resources">More free resources →</a></footer>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = document.getElementById(btn.dataset.copy).innerText;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied ✓';
+          setTimeout(function () { btn.textContent = 'Copy the skill file'; }, 1800);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
